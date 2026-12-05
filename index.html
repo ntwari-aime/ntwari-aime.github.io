@@ -1,20 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aime's First Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aime NTWARI | Biochemistry and bioinformatics</title>
+  <meta name="description" content="Portfolio of Aime NTWARI, a biochemistry student in Kigali learning bioinformatics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<<h2>My Learning Journey</h2>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav aria-label="Main menu">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2c0 6 12 6 12 12s-12 6-12 8M18 2c0 6-12 6-12 12s12 6 12 8" fill="none" stroke="#1f5c46" stroke-width="2.2" stroke-linecap="round"/><path d="M8 6h8M8 18h8M7 12h10" stroke="#d98e2b" stroke-width="2" stroke-linecap="round"/></svg>Aime NTWARI</a>
+      <a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="assignments/week01-git.html">Git &amp; GitHub</a><a href="assignments/week01-editor.html">Code editor</a><a href="assignments/week02-website.html">This website</a><a href="public-speaking.html">Public speaking</a>
+    </nav>
+  </header>
+  <main id="content" class="wide">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Lab notebook &middot; Kigali, Rwanda</p>
+        <h1>Aime NTWARI</h1>
+        <p class="lede">Biochemistry student learning to read biology through code. This site is my open notebook: what I tried, what broke, and what I learned.</p>
+        <div class="hero-actions">
+          <a class="btn" href="about.html">About me</a>
+          <a class="btn ghost" href="assignments/week01-git.html">Read the notebook</a>
+        </div>
+      </div>
+      <img class="helix" src="images/helix.svg" alt="Illustration of a DNA double helix in green and amber" width="240" height="560">
+    </section>
 
-<p>I am exploring programming, biochemistry,
-technology, and bioinformatics.I beleive blending sciences and technology could bring a big impact</p>>
+    <section class="intro" aria-labelledby="who">
+      <figure>
+        <img src="images/portrait-placeholder.svg" alt="Portrait of Aime NTWARI" width="400" height="480">
+      </figure>
+      <div>
+        <h2 id="who" style="margin-top:0">Who I am</h2>
+        <p>I am a Year Three Biochemistry student at the University of Rwanda, College of Science and Technology. In the lab I work on plant biochemistry with the Vernonia Research Project, looking at fermentation and the extraction of bioactive compounds. Outside the lab I am teaching myself bioinformatics, because the data that comes out of experiments deserves as much care as the experiments themselves.</p>
+        <ul class="facts">
+          <li>Biochemistry</li><li>Bioinformatics</li><li>R</li><li>Git &amp; GitHub</li><li>Lab techniques</li>
+        </ul>
+      </div>
+    </section>
 
-    <h1>Hello, World!</h1>
+    <div class="todo">Replace <code>images/portrait-placeholder.svg</code> with a resized photo of yourself (<code>images/aime.jpg</code>, under 300 kB) and update the <code>src</code>. Then delete this box.</div>
 
-    <p>My name is Aime NTWARI.</p>
-
-    <p>I am learning Git and GitHub.</p>
-
+    <h2>The notebook</h2>
+    <div class="plates">
+      <a class="plate" href="about.html"><span class="no">PLATE 01</span><strong>About</strong><span class="d">Background, studies, skills and what I want from this programme.</span></a>
+      <a class="plate" href="assignments/week01-git.html"><span class="no">PLATE 02</span><strong>Git &amp; GitHub</strong><span class="d">Version control from install to first push, with the SSH key.</span></a>
+      <a class="plate" href="assignments/week01-editor.html"><span class="no">PLATE 03</span><strong>Code editor</strong><span class="d">Setting up VS Code, Live Server and the Source Control panel.</span></a>
+      <a class="plate" href="assignments/week02-website.html"><span class="no">PLATE 04</span><strong>This website</strong><span class="d">How the site is built and published, and what comes next.</span></a>
+      <a class="plate" href="public-speaking.html"><span class="no">PLATE 05</span><strong>Public speaking</strong><span class="d">A log of my Toastmasters sessions, feedback and next steps.</span></a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Aime NTWARI &middot; Biochemistry, University of Rwanda &middot; Kigali</p>
+    <p>Built by hand with HTML and CSS. Hosted on GitHub Pages.</p>
+  </footer>
 </body>
 </html>

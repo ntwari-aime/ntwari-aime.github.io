@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code editor | Aime NTWARI</title>
+  <meta name="description" content="How I set up Visual Studio Code, Live Server and the Source Control panel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav aria-label="Main menu">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2c0 6 12 6 12 12s-12 6-12 8M18 2c0 6-12 6-12 12s12 6 12 8" fill="none" stroke="#1f5c46" stroke-width="2.2" stroke-linecap="round"/><path d="M8 6h8M8 18h8M7 12h10" stroke="#d98e2b" stroke-width="2" stroke-linecap="round"/></svg>Aime NTWARI</a>
+      <a href="../index.html">Home</a><a href="../about.html">About</a><a href="../assignments/week01-git.html">Git &amp; GitHub</a><a href="../assignments/week01-editor.html" aria-current="page">Code editor</a><a href="../assignments/week02-website.html">This website</a><a href="../public-speaking.html">Public speaking</a>
+    </nav>
+  </header>
+  <main id="content">
+<p class="eyebrow">Week 01 &middot; Task 2</p>
+    <h1>Code editor</h1>
+    <p class="lede">Setting up Visual Studio Code so I can write, preview and commit without leaving one window.</p>
+    <div class="doc">
+
+    <h2>The assignment</h2>
+    <p>Install a code editor, open my repository folder in it, run Git from its built-in terminal, add a live preview extension, and make at least one commit from the Source Control panel.</p>
+
+    <h2>What I did</h2>
+    <ol class="steps">
+      <li><strong>Chose Visual Studio Code.</strong> It is free, works on Windows, and has Git and a terminal built in, so I do not need to switch between windows.
+        <div class="todo">Add one more sentence on why you chose it over other editors.</div></li>
+      <li><strong>Installed it</strong> from code.visualstudio.com and opened it.</li>
+      <li><strong>Opened my repository folder</strong>, not a single file: File &rarr; Open Folder, then the cloned <code>ntwari-aime.github.io</code> folder. This matters because Source Control only works on an opened folder.</li>
+      <li><strong>Opened the built-in terminal</strong> with <kbd>Ctrl</kbd> + <kbd>`</kbd> and ran Git there:
+<pre><code>git status
+git log --oneline</code></pre></li>
+      <li><strong>Installed Live Server</strong> from the Extensions panel (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>), then right-clicked <code>index.html</code> and chose Open with Live Server. The page opens at an address like <code>http://127.0.0.1:5500</code> and refreshes every time I save.</li>
+      <li><strong>Made a commit from the Source Control panel</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>): I clicked <strong>+</strong> next to the changed file to stage it, typed a message in the box, clicked <strong>Commit</strong>, then <strong>Sync Changes</strong> to push.
+        <div class="todo">Add a screenshot of the Source Control panel before you commit, and one of the commit in <code>git log --oneline</code>.</div></li>
+    </ol>
+
+    <h2>Extensions I added and why</h2>
+    <ul>
+      <li><strong>Live Server:</strong> refreshes the browser each time I save, so I see changes at once.</li>
+    </ul>
+    <div class="todo">List every other extension you use and one line on why. Skip any you do not actually use for this programme.</div>
+
+    <h2>My workspace</h2>
+    <figure>
+      <div class="todo">Add a screenshot of VS Code with this site open next to the live preview. Save it in <code>images/assignments/</code> under 300 kB, then add the <code>img</code>, alt text and caption here.</div>
+    </figure>
+
+    <h2>Problems and how I solved them</h2>
+    <div class="problem">
+      <h3>I could not see the Source Control panel</h3>
+      <dl><dt>What happened</dt><dd>The sidebar was showing Extensions, and I had a single file open from my Downloads folder instead of the repository.</dd>
+      <dt>What fixed it</dt><dd>I opened the repository folder with File &rarr; Open Folder and pressed <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> to bring up Source Control.</dd></dl>
+    </div>
+    <div class="todo">Check that this matches what happened to you, and edit it in your own words.</div>
+    <div class="problem">
+      <h3>Typos broke my page</h3>
+      <dl><dt>What happened</dt><dd>My first page had stray characters in it (<code>&lt;&lt;h2&gt;</code> and <code>&lt;/p&gt;&gt;</code>), so the heading did not display correctly.</dd>
+      <dt>What fixed it</dt><dd>Live Server refreshed as I edited, so I could see the problem on the page and remove the extra angle brackets.</dd></dl>
+    </div>
+
+    <h2>What I learned</h2>
+    <div class="todo">Write a short reflection. For example: how a live preview changes the way you write, or the difference between opening a file and opening a folder.</div>
+
+    <h2>Files and references</h2>
+    <ul>
+      <li>Visual Studio Code: <a href="https://code.visualstudio.com" rel="noopener">code.visualstudio.com</a></li>
+      <li>Live Server extension by Ritwick Dey, from the VS Code Marketplace</li>
+    </ul>
+    <div class="todo">Credit any tutorial or person who helped you.</div>
+    </div>
+<div class="pager"><a href="../assignments/week01-git.html">&larr; Git &amp; GitHub</a><a href="../assignments/week02-website.html">This website &rarr;</a></div>
+  </main>
+  <footer class="site-footer">
+    <p>Aime NTWARI &middot; Biochemistry, University of Rwanda &middot; Kigali</p>
+    <p>Built by hand with HTML and CSS. Hosted on GitHub Pages.</p>
+  </footer>
+</body>
+</html>
