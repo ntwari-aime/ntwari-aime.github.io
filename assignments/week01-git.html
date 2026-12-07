@@ -21,7 +21,7 @@
   <main id="content">
 <p class="eyebrow">Week 01 &middot; Task 1</p>
     <h1>Git and GitHub</h1>
-    <p class="lede">Version control is the lab notebook of software. Here is how I set it up, step by step.</p>
+    <p class="lede">Version control is the lab notebook of software. Here is how I set it up, step by step, including the mistakes I made along the way.</p>
     <div class="doc">
 
     <h2>The assignment</h2>
@@ -30,56 +30,103 @@
     <h2>What I did</h2>
     <ol class="steps">
       <li><strong>Created a GitHub account.</strong> I chose the username <code>ntwari-aime</code> because it becomes part of my website address.
-        <div class="todo">Add a screenshot of your GitHub profile settings, with a caption and alt text.</div></li>
-      <li><strong>Installed Git</strong> from git-scm.com and checked it worked:
-<pre><code>git --version</code></pre></li>
-      <li><strong>Told Git who I am.</strong> These two commands label every commit I make:
-<pre><code>git config --global user.name "Aime NTWARI"
-git config --global user.email "your-email@example.com"</code></pre>
-        <div class="todo">Use the email address you registered on GitHub.</div></li>
-      <li><strong>Created an SSH key.</strong> This lets GitHub recognise my computer without a password each time.
-<pre><code>ssh-keygen -t ed25519 -C "your-email@example.com"
-cat ~/.ssh/id_ed25519.pub</code></pre>
-        I copied the public key (the file ending in <code>.pub</code>) and pasted it into GitHub under Settings &rarr; SSH and GPG keys &rarr; New SSH key. I never share the file without <code>.pub</code>.
-        <div class="todo">Add a screenshot of the SSH keys page. Blur nothing private: only the public key appears there.</div></li>
-      <li><strong>Tested the connection:</strong>
-<pre><code>ssh -T git@github.com</code></pre>
-        GitHub replied with a greeting that included my username, which means the key works.</li>
-      <li><strong>Created the repository</strong> <code>ntwari-aime.github.io</code> as a public repository on GitHub.</li>
-      <li><strong>Cloned it</strong> to my computer:
-<pre><code>git clone git@github.com:ntwari-aime/ntwari-aime.github.io.git
-cd ntwari-aime.github.io</code></pre></li>
-      <li><strong>Added a file, committed and pushed:</strong>
-<pre><code>git add index.html
-git commit -m "Add first page"
-git push</code></pre>
-        <code>git add</code> picks the file, <code>git commit</code> saves a snapshot with a message, and <code>git push</code> sends it to GitHub.</li>
-      <li><strong>Checked my history:</strong>
-<pre><code>git log --oneline</code></pre>
+        <div class="todo">Add a screenshot of your GitHub account page, with a caption and alt text.</div></li>
+
+      <li><strong>Installed Git and checked it.</strong> I typed <code>git</code> in Command Prompt. Git printed its list of commands, which told me the install worked.
+<pre><code>git</code></pre>
         <figure>
-          <div class="todo">Add a screenshot of your own <code>git log --oneline</code> output to <code>images/assignments/</code>, then replace this box with an <code>img</code> that has alt text and a caption.</div>
+          <img src="../images/assignments/git-installed.png" alt="Command Prompt showing the list of common Git commands after typing git">
+          <figcaption>Typing <code>git</code> prints the help text. It confirms Git is installed.</figcaption>
         </figure></li>
+
+      <li><strong>Told Git who I am.</strong> These commands put my name and email on every commit. My first attempt failed (see the problems section), so the working version is:
+<pre><code>git config --global user.name "aimentwari"
+git config --global user.email "aimentwari807@gmail.com"</code></pre>
+        <figure>
+          <img src="../images/assignments/git-config.png" alt="Terminal showing an error for user.name, then the corrected git config commands with no errors">
+          <figcaption>The first command failed, the second and third worked.</figcaption>
+        </figure></li>
+
+      <li><strong>Created an SSH key.</strong> This lets GitHub recognise my computer without asking for a password each time. Git asked for a passphrase, then saved a private key and a public key (the file ending in <code>.pub</code>) in my <code>.ssh</code> folder.
+<pre><code>ssh-keygen -t ed25519 -C "aimentwari807@gmail.com"</code></pre>
+        <figure>
+          <img src="../images/assignments/ssh-keygen.png" alt="Terminal output of ssh-keygen showing the saved key files and the key fingerprint">
+          <figcaption>The key pair was saved in <code>C:\Users\user\.ssh\</code>. Only the <code>.pub</code> file is ever shared.</figcaption>
+        </figure>
+        I pasted the contents of the public key into GitHub under Settings &rarr; SSH and GPG keys &rarr; New SSH key.
+<pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+        <div class="todo">Add a screenshot of the SSH keys page on GitHub showing your key. Only the public key appears there, so it is safe to show.</div></li>
+
+      <li><strong>Tested the connection.</strong> GitHub greeted me by username, which means the key works. The message about shell access is normal, because GitHub only allows Git commands.
+<pre><code>ssh -T git@github.com</code></pre></li>
+
+      <li><strong>Created the repository</strong> <code>ntwari-aime.github.io</code> on GitHub as a public repository.
+        <div class="todo">Add a screenshot of the new repository page.</div></li>
+
+      <li><strong>Cloned it to my computer.</strong> Git warned that I had cloned an empty repository, which was expected because I had not added any files yet.
+<pre><code>git clone git@github.com:ntwari-aime/ntwari-aime.github.io.git
+cd ntwari-aime.github.io</code></pre>
+        <figure>
+          <img src="../images/assignments/git-clone.png" alt="Terminal showing git clone with the message that an empty repository was cloned">
+          <figcaption>Cloning the empty repository. The warning is expected.</figcaption>
+        </figure></li>
+
+      <li><strong>Checked what Git could see.</strong> <code>git status</code> showed my first page, <code>index.html</code>, as an untracked file, meaning Git had noticed it but was not yet recording it.
+<pre><code>git status</code></pre>
+        <figure>
+          <img src="../images/assignments/git-status.png" alt="git status output listing index.html as an untracked file on branch main">
+          <figcaption><code>index.html</code> is untracked, so it is not in any commit yet.</figcaption>
+        </figure></li>
+
+      <li><strong>Added the file and made my first commit.</strong> <code>git add</code> chooses what goes into the snapshot, and <code>git commit</code> saves it with a message.
+<pre><code>git add index.html
+git commit -m "Add my first website"</code></pre>
+        <figure>
+          <img src="../images/assignments/git-add-commit.png" alt="Terminal showing git add and git commit creating a root commit with one file changed">
+          <figcaption>My first commit. Git reports one file changed and 17 lines added.</figcaption>
+        </figure></li>
+
+      <li><strong>Pushed to GitHub.</strong> This sent my commit from my computer to the repository online. The line <code>main -> main</code> at the end shows the branch was created on GitHub.
+<pre><code>git push origin main</code></pre>
+        <figure>
+          <img src="../images/assignments/git-push.png" alt="Terminal output of git push showing a new branch main created on GitHub">
+          <figcaption>The push worked and created the <code>main</code> branch on GitHub.</figcaption>
+        </figure></li>
+
+      <li><strong>Checked my commit history.</strong>
+<pre><code>git log --oneline</code></pre>
+        <div class="todo">Run this command in your terminal and add a screenshot of the output. The brief asks for it specifically. The VS Code history graph on the <a href="week01-editor.html">code editor page</a> shows the same commits, but it is not the same screenshot.</div></li>
     </ol>
 
     <h2>Problems and how I solved them</h2>
     <div class="problem">
-      <h3>Write your problem here</h3>
-      <dl><dt>What happened</dt><dd>Describe the error message or the wrong turn. Paste the message in a code block.</dd>
-      <dt>What I tried</dt><dd>List what did not work.</dd>
-      <dt>What fixed it</dt><dd>The exact fix, so the next person can copy it.</dd></dl>
+      <h3>Git rejected my name</h3>
+      <dl><dt>What happened</dt><dd>I forgot the space between <code>user.name</code> and my name, so Git read it as one setting called <code>user.nameNTWARI Aime</code>.
+<pre><code>error: invalid key: user.nameNTWARI Aime</code></pre></dd>
+      <dt>What fixed it</dt><dd>I retyped the command with a space and quotes around the name: <code>git config --global user.name "aimentwari"</code>. The error did not come back.</dd></dl>
     </div>
-    <div class="todo">The brief needs at least one real problem. Common ones: the SSH test asking for a password, a rejected push, or Git not recognised after install. Use one that actually happened to you.</div>
+    <div class="problem">
+      <h3>I typed the repository address as a command</h3>
+      <dl><dt>What happened</dt><dd>After the SSH test worked, I pasted the repository address on its own line. Bash tried to run it as a program and said there was no such file. I then tried <code>cd</code> into a folder that did not exist yet, and I also mistyped its name.
+<pre><code>bash: git@github.com:ntwari-aime/ntwari-aime.github.io.git: No such file or directory
+bash: cd: ntwari-aimeE.github.io: No such file or directory</code></pre></dd>
+      <dt>What fixed it</dt><dd>The address only works after <code>git clone</code>. The folder is created by the clone, so <code>cd</code> had to come after it. I ran <code>git clone</code> with the address, and then the folder existed.
+<figure>
+          <img src="../images/assignments/ssh-test-and-typos.png" alt="Terminal showing a successful ssh test, two errors from mistyped commands, then a successful git clone">
+          <figcaption>The SSH test worked, my two mistakes failed, and then the clone worked.</figcaption>
+        </figure></dd></dl>
+    </div>
 
     <h2>What I learned</h2>
-    <div class="todo">Write a short reflection in your own words. For example: why a commit message matters, or what changed once you saw your first push appear on GitHub.</div>
+    <p>Git is strict about spaces and word order. A command that is missing one word, like <code>git clone</code>, is read as something else entirely. I also learned the order of the basic cycle: <code>git add</code> picks the files, <code>git commit</code> saves the snapshot, and <code>git push</code> sends it to GitHub. Reading the output of each command, especially <code>git status</code>, told me what to do next.</p>
 
     <h2>Files and references</h2>
     <ul>
       <li>Repository: <a href="https://github.com/ntwari-aime/ntwari-aime.github.io" rel="noopener">github.com/ntwari-aime/ntwari-aime.github.io</a></li>
-      <li>GitHub Docs, <em>Generating a new SSH key and adding it to the ssh-agent</em>: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" rel="noopener">docs.github.com</a></li>
+      <li>GitHub Docs, connecting to GitHub with SSH: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" rel="noopener">docs.github.com</a></li>
       <li>Git documentation: <a href="https://git-scm.com/doc" rel="noopener">git-scm.com/doc</a></li>
     </ul>
-    <div class="todo">Add any tutorial, video or person that helped you. The brief requires credit.</div>
+    <div class="todo">Add any tutorial, video or person who helped you. The brief requires credit.</div>
     </div>
 <div class="pager"><a href="../about.html">&larr; About</a><a href="../assignments/week01-editor.html">Code editor &rarr;</a></div>
   </main>

@@ -30,14 +30,6 @@
     <h2>What I did</h2>
     <h3>Why hand-written HTML and CSS</h3>
     <p>Writing the code myself means I understand every line on the page, and there is nothing to install or break. For a site this size it is also the simplest option to publish.</p>
-   <figure>
-  <img src="../images/assignments/about.png" alt="GitHub Pages settings with Deploy from a branch selected, branch main and folder root">
-  <figcaption>The codes for my about page.</figcaption>
-</figure>
-<figure>
-  <img src="../images/assignments/live-site.png" alt="My portfolio open at ntwari-aime.github.io in the browser">
-  <figcaption>The live site at ntwari-aime.github.io.</figcaption>
-</figure>
 
     <h3>How the site is organised</h3>
 <pre><code>ntwari-aime.github.io/
@@ -60,6 +52,11 @@
       <li>Added my name as the <code>&lt;h1&gt;</code>, a paragraph about me, and a photo with alt text.</li>
       <li>Added the menu inside a <code>&lt;nav&gt;</code> element, then copied it to every page.</li>
       <li>Linked <code>style.css</code> and used Live Server to see each change as I saved.</li>
+      <li>Wrote the other pages the same way, for example <code>public-speaking.html</code>, which I edited in VS Code. A letter <strong>M</strong> on the file tab told me it had unsaved or uncommitted changes.
+        <figure>
+          <img src="../images/assignments/public-speaking-editing.png" alt="public-speaking.html open in VS Code with a modified marker on the tab">
+          <figcaption>Writing the Public Speaking page in VS Code.</figcaption>
+        </figure></li>
     </ol>
 
     <h3>How I published it</h3>
@@ -69,34 +66,47 @@
       <li>Set the source to <strong>Deploy from a branch</strong>, selected <code>main</code> and <code>/ (root)</code>, and saved.</li>
       <li>Waited a minute or two, then opened <a href="https://ntwari-aime.github.io" rel="noopener">ntwari-aime.github.io</a> and checked every link.</li>
     </ol>
-    <figure>
-  <img src="../images/assignments/pages-settings.png" alt="GitHub Pages settings with Deploy from a branch selected, branch main and folder root">
-  <figcaption>The repository's Pages settings after I saved them.</figcaption>
-</figure>
-<figure>
-  <img src="../images/assignments/livesite.png" alt="My portfolio open at ntwari-aime.github.io in the browser">
-  <figcaption>The live site at ntwari-aime.github.io.</figcaption>
-</figure>
+    <div class="todo">Add a screenshot of the repository's Pages settings (with Deploy from a branch selected) and one of the live site. Only keep step 4 if the site really opened for you.</div>
 
     <h3>Keeping images small</h3>
-    <p>I resized every photo before committing it so that each file stays under 300 kB. I used lowercase file names with hyphens and no spaces.</p>
+    <p>I resized every photo before committing it so that each file stays under 300 kB, and I used lowercase file names with hyphens and no spaces.</p>
 
     <h2>Problems and how I solved them</h2>
-    <div class="todo">Write at least one real problem from building or publishing the site. Examples: the stylesheet not loading on pages in <code>assignments/</code> (wrong path), the page not appearing after publishing, or an image being too large.</div>
+    <div class="problem">
+      <h3>My photo did not appear</h3>
+      <dl><dt>What happened</dt><dd>I had typed a file name with spaces, <code>my photo og</code>, in the image tag, so the browser could not find the picture.
+<figure>
+          <img src="../images/assignments/photo-path-wrong.png" alt="img tag with src set to my photo og">
+          <figcaption>The wrong path: spaces, no folder and no file extension.</figcaption>
+        </figure></dd>
+      <dt>What fixed it</dt><dd>I saved the resized photo as <code>aime.jpg</code> in the <code>images</code> folder and changed the path to <code>images/aime.jpg</code>. File names on the web should be lowercase with hyphens and no spaces, and the path has to match exactly.
+<figure>
+          <img src="../images/assignments/photo-path-fixed.png" alt="img tag with src set to images/aime.jpg">
+          <figcaption>The corrected path.</figcaption>
+        </figure></dd></dl>
+    </div>
+    <div class="problem">
+      <h3>I could not find the Pages publishing options</h3>
+      <dl><dt>What happened</dt><dd>I opened GitHub Pages from my account settings, which only showed a Verified domains screen. That screen is for custom domains and has no publishing options.
+<figure>
+          <img src="../images/assignments/pages-account-screen.png" alt="GitHub account Pages screen showing Verified domains with no verified domains">
+          <figcaption>The account-level Pages screen. It is not the one that publishes the site.</figcaption>
+        </figure></dd>
+      <dt>What fixed it</dt><dd>The publishing settings live in the repository itself, not the account. I opened <code>ntwari-aime.github.io</code>, clicked the Settings tab, and then Pages in the left sidebar. The address ends in <code>/settings/pages</code>.</dd></dl>
+    </div>
 
     <h2>What I learned</h2>
-    <div class="todo">Write a short reflection in your own words.</div>
+    <p>Small details decide whether a page works: one extra bracket or one space in a file name is enough to break it. I also learned that GitHub has two Pages screens, one for the account and one for each repository, and that the second one is where publishing happens.</p>
 
     <h2>What I would improve next</h2>
     <ul>
-      <li>Add a short research page that shows my fermentation and extraction analysis with charts.</li>
+      <li>Add a research page that shows my fermentation and extraction analysis with charts.</li>
       <li>Publish the code for my bioinformatics practice projects and link them here.</li>
-      <li>Write a short alt-text and accessibility check for every page.</li>
+      <li>Run an accessibility check on every page, including the alt text.</li>
     </ul>
-    <div class="todo">Keep only the ideas you actually plan to do.</div>
 
     <h2>Feedback from my team</h2>
-    <div class="todo">After the group review, add a short paragraph here: what your two teammates said was clear, what was missing or confusing, and what you changed because of it. The brief requires this.</div>
+    <div class="todo">After the group review, add a short paragraph: what your two teammates said was clear, what was missing or confusing, and what you changed because of it. The brief requires this.</div>
 
     <h2>Files and references</h2>
     <ul>

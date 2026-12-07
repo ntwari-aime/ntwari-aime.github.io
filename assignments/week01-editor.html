@@ -29,44 +29,78 @@
 
     <h2>What I did</h2>
     <ol class="steps">
-      <li><strong>Chose Visual Studio Code.</strong> It is free, works on Windows, and has Git and a terminal built in, so I do not need to switch between windows.
-        <div class="todo">Add one more sentence on why you chose it over other editors.</div></li>
+      <li><strong>Chose Visual Studio Code.</strong> It is free, runs on Windows, and has Git and a terminal built in, so I do not have to switch between programs.
+        <div class="todo">Add a sentence on why you chose it over another editor, in your own words.</div></li>
       <li><strong>Installed it</strong> from code.visualstudio.com and opened it.</li>
-      <li><strong>Opened my repository folder</strong>, not a single file: File &rarr; Open Folder, then the cloned <code>ntwari-aime.github.io</code> folder. This matters because Source Control only works on an opened folder.</li>
-      <li><strong>Opened the built-in terminal</strong> with <kbd>Ctrl</kbd> + <kbd>`</kbd> and ran Git there:
-<pre><code>git status
-git log --oneline</code></pre></li>
-      <li><strong>Installed Live Server</strong> from the Extensions panel (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>), then right-clicked <code>index.html</code> and chose Open with Live Server. The page opens at an address like <code>http://127.0.0.1:5500</code> and refreshes every time I save.</li>
-      <li><strong>Made a commit from the Source Control panel</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>): I clicked <strong>+</strong> next to the changed file to stage it, typed a message in the box, clicked <strong>Commit</strong>, then <strong>Sync Changes</strong> to push.
-        <div class="todo">Add a screenshot of the Source Control panel before you commit, and one of the commit in <code>git log --oneline</code>.</div></li>
+      <li><strong>Opened my repository folder</strong>, not a single file: File &rarr; Open Folder, then <code>ntwari-aime.github.io</code>. This matters because Source Control only works on an opened folder. The Explorer then listed my project files, and the letters next to them (<strong>U</strong> for untracked, <strong>M</strong> for modified) show what Git has noticed.
+        <figure>
+          <img src="../images/assignments/explorer-files.png" alt="VS Code Explorer listing about.html, index.html, public-speaking.html and style.css with U and M badges">
+          <figcaption>The repository folder open in VS Code. <strong>U</strong> marks new files and <strong>M</strong> marks a changed file.</figcaption>
+        </figure></li>
+      <li><strong>Used the built-in terminal</strong> (<kbd>Ctrl</kbd> + <kbd>`</kbd>) to run Git commands such as <code>git status</code> without leaving the editor.</li>
+      <li><strong>Installed Live Server</strong> by Ritwick Dey from the Extensions panel (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>). Then I right-clicked <code>index.html</code> and chose Open with Live Server. The page opens at an address like <code>http://127.0.0.1:5500</code> and refreshes each time I save.
+        <figure>
+          <img src="../images/assignments/live-server-extension.png" alt="Live Server extension by Ritwick Dey in the VS Code extensions list">
+          <figcaption>The Live Server extension installed in VS Code.</figcaption>
+        </figure></li>
+      <li><strong>Made a commit from the Source Control panel</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>). I staged my changed file with the <strong>+</strong> button, typed a message in the box, and clicked <strong>Commit</strong>. After that the button changed to <strong>Sync Changes</strong> with an up arrow and a number 1, which means one commit is waiting to be sent to GitHub. Clicking it pushes the commit.
+        <figure>
+          <img src="../images/assignments/sync-changes.png" alt="VS Code Source Control panel with a Sync Changes button showing one commit to push">
+          <figcaption>After committing, <strong>Sync Changes 1&uarr;</strong> pushes the commit to GitHub.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/assignments/source-control-history.png" alt="VS Code source control graph showing two commits on the main branch: Fix head and Add my first website">
+          <figcaption>The history graph shows my two commits on <code>main</code>: the first page, and the heading fix I made from this panel.</figcaption>
+        </figure></li>
     </ol>
 
     <h2>Extensions I added and why</h2>
     <ul>
-      <li><strong>Live Server:</strong> refreshes the browser each time I save, so I see changes at once.</li>
+      <li><strong>Live Server:</strong> refreshes the browser every time I save, so I can see a change at once.</li>
     </ul>
-    <div class="todo">List every other extension you use and one line on why. Skip any you do not actually use for this programme.</div>
+    <div class="todo">List any other extensions you use for this programme, with one line on why. Leave out any you do not use.</div>
 
     <h2>My workspace</h2>
+    <div class="todo">Add one screenshot of VS Code with the repository open on the left and the live site in a browser window beside it. The brief asks for this one specifically.</div>
     <figure>
-      <div class="todo">Add a screenshot of VS Code with this site open next to the live preview. Save it in <code>images/assignments/</code> under 300 kB, then add the <code>img</code>, alt text and caption here.</div>
+      <img src="../images/assignments/about-page-code.png" alt="about.html open in VS Code with a tooltip explaining the href attribute">
+      <figcaption>Editing <code>about.html</code> in VS Code. Hovering over an HTML attribute shows what it does.</figcaption>
     </figure>
 
     <h2>Problems and how I solved them</h2>
     <div class="problem">
       <h3>I could not see the Source Control panel</h3>
-      <dl><dt>What happened</dt><dd>The sidebar was showing Extensions, and I had a single file open from my Downloads folder instead of the repository.</dd>
+      <dl><dt>What happened</dt><dd>The sidebar was showing Extensions, and I had a single file from my Downloads folder open instead of the repository.</dd>
       <dt>What fixed it</dt><dd>I opened the repository folder with File &rarr; Open Folder and pressed <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> to bring up Source Control.</dd></dl>
     </div>
-    <div class="todo">Check that this matches what happened to you, and edit it in your own words.</div>
     <div class="problem">
-      <h3>Typos broke my page</h3>
-      <dl><dt>What happened</dt><dd>My first page had stray characters in it (<code>&lt;&lt;h2&gt;</code> and <code>&lt;/p&gt;&gt;</code>), so the heading did not display correctly.</dd>
-      <dt>What fixed it</dt><dd>Live Server refreshed as I edited, so I could see the problem on the page and remove the extra angle brackets.</dd></dl>
+      <h3>Stray characters broke my first page</h3>
+      <dl><dt>What happened</dt><dd>My first page had extra angle brackets, <code>&lt;&lt;h2&gt;</code> on one line and <code>&lt;/p&gt;&gt;</code> on another, so the heading did not display correctly. The file also contained a script that Live Server had added, because I had saved the page from the browser instead of writing it in the editor.</dd>
+      <dt>What fixed it</dt><dd>Live Server refreshed as I edited, so I could see the problem on the page and remove the extra brackets. I then committed the fix from the Source Control panel.
+<figure>
+          <img src="../images/assignments/first-page-typos.png" alt="index.html in VS Code showing a double angle bracket before h2 and a double closing bracket after a paragraph">
+          <figcaption>My first page, with the stray <code>&lt;</code> before <code>&lt;h2&gt;</code> and the extra <code>&gt;</code> at the end of the paragraph line.</figcaption>
+        </figure></dd></dl>
     </div>
 
+    <div class="problem">
+      <h3>Command Prompt did not recognise pip</h3>
+      <dl><dt>What happened</dt><dd>While getting ready for my Python practice project, I tried to install pandas. Every attempt failed with the same message, <code>'pip' is not recognized as an internal or external command</code>. I tried the plain command, a version with a leading <code>!</code> (that form only works inside a notebook, not in Command Prompt), a version with a typo, and <code>pip --version</code>. All of them failed, which showed the problem was pip itself and not the command.
+<pre><code>pip install pandas
+pip --version</code></pre>
+        <figure>
+          <img src="../images/assignments/pip-not-recognized.png" alt="Command Prompt showing pip is not recognized as an internal or external command for several commands">
+          <figcaption>Every pip command gave the same error, including <code>pip --version</code>.</figcaption>
+        </figure></dd>
+      <dt>What fixes it</dt><dd>pip comes with Python, so Command Prompt could not find it because Python was not installed or was not on my PATH. The fix is to install Python from python.org with <strong>Add python.exe to PATH</strong> ticked, reopen Command Prompt, and check with <code>python --version</code> and <code>pip --version</code>.
+<pre><code>python --version
+pip --version
+pip install pandas</code></pre></dd></dl>
+    </div>
+    <div class="todo">Once you have installed Python and pip works, change the fix above to say what you actually did, and add a screenshot of <code>pip install pandas</code> succeeding. If pip is still not working, keep this as a problem and write what you plan to try next.</div>
+
     <h2>What I learned</h2>
-    <div class="todo">Write a short reflection. For example: how a live preview changes the way you write, or the difference between opening a file and opening a folder.</div>
+    <p>Opening a folder instead of a single file is what makes VS Code behave like a project tool, and it is why Source Control showed up. Live Server also changed how I write: I save, look at the browser, and catch mistakes within seconds. The panel's <strong>U</strong> and <strong>M</strong> letters taught me to check what has changed before I commit.</p>
 
     <h2>Files and references</h2>
     <ul>
